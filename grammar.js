@@ -14,23 +14,9 @@ module.exports = grammar({
     $._whitespace,
     $.comment,
   ],
-  // extras: $ => [
-  //   $.comment,
-  //   /[ \t\n\r]+/,
-  // ],
-  // word: $ => $.identifier,
 
-  // conflicts: $ => [
-  //   [$._value, $.rule_id_list]
-  // ],
   rules: {
     shellcheckrc_file: $ => repeat($._directive),
-    directive: $ => seq(
-      field("key", $.directive_name),
-      token.immediate("="),
-      field("value", $._value)
-    ),
-
     _directive: $ => choice(
       $.disable_directive,
       $.enable_directive,
@@ -44,7 +30,6 @@ module.exports = grammar({
     _disable_value: $ => choice(
       $.all,
       $._rule_id_list,
-      $.rule_id_range
     ),
     disable_directive: $ => seq("disable", token.immediate("="), $._disable_value),
     enable_directive: $ => seq("enable", token.immediate("="), choice($.all, $.identifier)),
@@ -58,39 +43,20 @@ module.exports = grammar({
     all: _ => token(prec(5, "all")),
     SCRIPTDIR: _ => token(prec(5, "SCRIPTDIR")),
 
-    directive_name: _ => choice(
-      "disable",
-      "enable",
-      "extended-analysis",
-      "external-sources",
-      "source",
-      "source-path",
-      "shell"
-    ),
-
     shell: _ => choice("sh", "bash", "dash", "ksh", "busybox"),
-
-    _value: $ => choice(
-      // $.rule_id_list,
-      // $.rule_id_range,
-      $.rule_id,
-      $.boolean,
-      $.string,
-      $.identifier,
-    ),
 
     // Disables a comma separated list of error codes for the following command.  The command  can  be  a
     // simple  command like echo foo, or a compound command like a function definition, subshell block or
     // loop.  A range can be be specified with a dash, e.g.  disable=SC3000-SC4000 to exclude 3xxx.   All
     // warnings can be disabled with disable=all.
-    integer: _ => /[0-9]+/,
-    // TODO:
-    rule_id: $ => seq(token.immediate(token(prec(10, "SC"))), field("id", $.integer)),
-    // rule_id: $ => token(prec(1, seq(token.immediate("SC"), $.integer))),
-    // rule_id_list: $ => seq($.rule_id, prec.right(3, repeat(seq(token.immediate(","), $.rule_id)))),
+    rule_id: $ => seq(
+      optional(token.immediate("SC")),
+      field("id", $.integer)
+    ),
+    _rule_id: $ => choice($.rule_id, $.rule_id_range),
     _rule_id_list: $ => seq(
-      $.rule_id,
-      repeat(seq(token.immediate(","), $.rule_id))
+      $._rule_id,
+      repeat(seq(token.immediate(","), $._rule_id))
     ),
 
     rule_id_range: $ => prec(2,
@@ -101,24 +67,16 @@ module.exports = grammar({
       ),
     ),
 
-    // all is special in this context
-    // `enable=all`
-    // SCRIPTDIR is a special variable
-
+    integer: _ => /[0-9]+/,
     boolean: _ => choice("true", "false"),
-    // identifier: _ => /[a-z-]+/,
-    string: _ => prec(1, choice(
+    string: $ => prec(1, choice(
       seq("'", /[^']*/, "'"),
       seq('"', /[^"]*/, '"')
     )),
-    // string_content:
-
+    // string_content: _ => /[^']*/,
     // quoted_string:
 
-    // value: _ => /.+/,
-    // identifier: _ => /[^ \r\n]+/,
     identifier: _ => prec(-9, /[a-zA-Z0-9-_./]+/),
-    // identifier: _ => /[^ \t\n\r"=#,;'-]+/ ,
 
     comment: _ => seq("#", /.*/),
     _whitespace: _ => /[ \t\r\n]+/,

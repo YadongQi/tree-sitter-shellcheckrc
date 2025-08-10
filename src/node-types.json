@@ -256,6 +256,10 @@
     "named": false
   },
   {
+    "type": "SC",
+    "named": false
+  },
+  {
     "type": "all",
     "named": true
   },

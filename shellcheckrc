@@ -11,13 +11,20 @@ external-sources=true
 
 # Turn on warnings for unquoted variables with safe values
 enable=quote-safe-variables
+enable=all
 
 # Turn on warnings for unassigned uppercase variables
-enable=check-unassigned-uppercase
+enable=check-unassigned-uppercase # coom
+enable=deprecate-whic
 
 # Allow [ ! -z foo ] instead of suggesting -n
-disable=SC1000
+disable=SC23
 
-disable=SC2237,SC2238
+disable=SC2237,SC2238,SC456456
 
 disable=SC2000-SC3000
+disable=all
+
+disable=10,20,30-SC40
+
+shell=busybox
