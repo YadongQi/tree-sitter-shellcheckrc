@@ -78,7 +78,7 @@ module.exports = grammar({
 
     identifier: _ => prec(-9, /[a-zA-Z0-9-_./]+/),
 
-    comment: _ => seq("#", /.*/),
+    comment: _ => seq("#", /[\r\n]*/),
     _whitespace: _ => /[ \t\r\n]+/,
   }
 });

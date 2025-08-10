@@ -1,3 +1,5 @@
+#
+enable=deprecate-whic
 # Look for 'source'd files relative to the checked script,
 # and also look for absolute paths in /mnt/chroot
 source-path=SCRIPTDIR
@@ -14,17 +16,16 @@ enable=quote-safe-variables
 enable=all
 
 # Turn on warnings for unassigned uppercase variables
-enable=check-unassigned-uppercase # coom
-enable=deprecate-whic
+enable=check-unassigned-uppercase
 
-# Allow [ ! -z foo ] instead of suggesting -n
+# NOTE: Allow [ ! -z foo ] instead of suggesting -n
 disable=SC23
 
-disable=SC2237,SC2238,SC456456
+disable=SC2237,SC2238,SC2277
 
 disable=SC2000-SC3000
 disable=all
 
-disable=10,20,30-SC40
+disable=1000,1020,1030-SC1040
 
 shell=busybox
