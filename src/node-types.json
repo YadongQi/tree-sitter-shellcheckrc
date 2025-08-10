@@ -5,11 +5,6 @@
     "fields": {}
   },
   {
-    "type": "comment",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "disable_directive",
     "named": true,
     "fields": {},
@@ -236,10 +231,6 @@
     "named": false
   },
   {
-    "type": "#",
-    "named": false
-  },
-  {
     "type": "'",
     "named": false
   },
@@ -270,6 +261,11 @@
   {
     "type": "busybox",
     "named": false
+  },
+  {
+    "type": "comment",
+    "named": true,
+    "extra": true
   },
   {
     "type": "dash",
