@@ -1,0 +1,18 @@
+===
+disable directive
+https://github.com/koalaman/shellcheck/blob/d09551a4e6fa73d74f25b02f9322d0bf9fc602a5/src/ShellCheck/Parser.hs#L986-L996
+===
+
+disable=1234,5678
+disable=SC1234
+disable=SC1234
+disable=SC2002
+disable=SC1234
+disable=SC1000,SC2000-SC3000,SC1001
+disable=all
+disable='SC1234,SC2345'
+---
+
+(shellcheckrc_file
+  (disable_directive
+    (ru)))
